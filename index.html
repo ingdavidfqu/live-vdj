@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live VDJ — Control</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Live VDJ</h1>
+            <p>Consola de control</p>
+          </div>
+        </div>
+        <button id="open-output" class="btn btn-primary" type="button">
+          Abrir Pantalla de Proyección
+        </button>
+      </header>
+
+      <main class="layout">
+        <section class="panel preview-panel">
+          <div class="panel-head">
+            <h2>Live Preview</h2>
+            <span id="scene-label" class="pill">Feedback</span>
+          </div>
+          <div class="preview-frame">
+            <canvas id="preview"></canvas>
+            <p id="gl-error" class="gl-error" hidden></p>
+          </div>
+          <p id="key-hint" class="hint">1–8 escenas · Espacio strobe · F pantalla completa en la salida</p>
+        </section>
+
+        <section class="panel controls-panel">
+          <div class="panel-head">
+            <h2>Escenas</h2>
+          </div>
+          <div class="scene-grid" id="scene-grid"></div>
+          <div id="hydra-editor" class="hydra-editor" hidden>
+            <label for="hydra-code">Sketch Hydra</label>
+            <textarea id="hydra-code" spellcheck="false" rows="8" aria-label="Código del sketch Hydra"></textarea>
+            <button id="hydra-load" class="btn" type="button">Cargar sketch</button>
+            <p id="hydra-error" class="hint hydra-error" hidden></p>
+            <p class="hint">Velocidad, intensidad y strobe sí aplican. La paleta y el feedback del deck no reescriben el sketch. Dentro del código puedes usar bass, mid, treble, beat y a.fft.</p>
+          </div>
+
+          <div class="panel-head">
+            <h2>Paletas</h2>
+          </div>
+          <div class="palette-grid" id="palette-grid"></div>
+
+          <div class="action-row">
+            <button id="strobe" class="btn btn-strobe" type="button" data-bind="strobe">
+              Strobe
+            </button>
+            <div class="scale-group" role="group" aria-label="Escala de renderizado">
+              <span>Escala</span>
+              <button type="button" data-bind="scale-0.5" data-scale="0.5">0.5×</button>
+              <button type="button" data-bind="scale-0.75" data-scale="0.75">0.75×</button>
+              <button type="button" data-bind="scale-1" data-scale="1">1.0×</button>
+            </div>
+          </div>
+
+          <div class="sliders">
+            <label>
+              Intensidad
+              <input id="intensity" data-bind="intensity" type="range" min="0" max="1.5" step="0.01" value="1" />
+              <span id="intensity-val">1.00</span>
+            </label>
+            <label>
+              Velocidad
+              <input id="speed" data-bind="speed" type="range" min="0.2" max="2.5" step="0.01" value="1" />
+              <span id="speed-val">1.00</span>
+            </label>
+            <label>
+              Feedback
+              <input id="feedback" data-bind="feedback" type="range" min="0.55" max="0.98" step="0.01" value="0.9" />
+              <span id="feedback-val">0.90</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel audio-panel">
+          <div class="panel-head">
+            <h2>Audio</h2>
+            <span id="audio-status" class="pill">En espera</span>
+          </div>
+          <div class="mode-row" role="tablist">
+            <button type="button" data-mode="device">Dispositivo</button>
+            <button type="button" data-mode="file">Archivo</button>
+            <button type="button" data-mode="demo" class="is-active">Demo</button>
+          </div>
+
+          <div id="mode-device" class="mode-body" hidden>
+            <button id="enable-device" class="btn" type="button">Activar audio</button>
+            <select id="device-select" aria-label="Entrada de audio"></select>
+          </div>
+
+          <div id="mode-file" class="mode-body" hidden>
+            <div id="dropzone" class="dropzone" tabindex="0">
+              Arrastra un MP3 o WAV, o haz clic para cargar
+              <input id="file-input" type="file" accept="audio/*,.mp3,.wav,.ogg" hidden />
+            </div>
+            <div class="file-row">
+              <button id="file-play" class="btn" type="button" disabled>Play</button>
+              <button id="file-pause" class="btn" type="button" disabled>Pause</button>
+              <span id="file-name">Sin archivo</span>
+            </div>
+          </div>
+
+          <div id="mode-demo" class="mode-body">
+            <button id="demo-start" class="btn" type="button">Iniciar pulso</button>
+            <label>
+              BPM
+              <input id="bpm" data-bind="bpm" type="range" min="70" max="180" step="1" value="128" />
+              <span id="bpm-val">128</span>
+            </label>
+          </div>
+
+          <div class="meters" aria-label="Medidores FFT">
+            <div class="meter-row"><span>Graves</span><div class="meter"><i id="meter-bass"></i></div></div>
+            <div class="meter-row"><span>Medios</span><div class="meter"><i id="meter-mid"></i></div></div>
+            <div class="meter-row"><span>Agudos</span><div class="meter"><i id="meter-treble"></i></div></div>
+          </div>
+
+          <div class="sliders">
+            <label>
+              Gain
+              <input id="gain" data-bind="gain" type="range" min="0.2" max="4" step="0.01" value="1.6" />
+              <span id="gain-val">1.60</span>
+            </label>
+            <label>
+              Smoothing
+              <input id="smoothing" data-bind="smoothing" type="range" min="0" max="0.95" step="0.01" value="0.65" />
+              <span id="smoothing-val">0.65</span>
+            </label>
+          </div>
+
+          <div class="auto-row">
+            <button id="auto-random" class="btn" type="button" data-bind="auto-random">Auto-Random</button>
+            <label>
+              Cada N kicks
+              <input id="every-kicks" data-bind="every-kicks" type="range" min="1" max="32" step="1" value="8" />
+              <span id="every-kicks-val">8</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel midi-panel">
+          <div class="panel-head">
+            <h2>MIDI</h2>
+            <span id="midi-status" class="pill">Sin iniciar</span>
+          </div>
+          <div class="midi-actions">
+            <button id="midi-enable" class="btn" type="button">Activar MIDI</button>
+            <button id="midi-learn" class="btn" type="button">MIDI Learn</button>
+          </div>
+          <p id="midi-devices" class="midi-devices">Ningún dispositivo</p>
+          <p id="midi-last" class="midi-monitor">Último mensaje: —</p>
+          <ul id="midi-map" class="midi-map"></ul>
+          <div class="midi-actions">
+            <button id="midi-export" class="btn" type="button">Exportar JSON</button>
+            <button id="midi-import" class="btn" type="button">Importar JSON</button>
+            <button id="midi-reset" class="btn btn-ghost" type="button">Resetear</button>
+            <input id="midi-file" type="file" accept="application/json,.json" hidden />
+          </div>
+          <p class="hint">Activa Learn, haz clic en un control y mueve un pad o knob. El mapa se guarda solo.</p>
+        </section>
+      </main>
+    </div>
+    <script>
+      // raf-loop, que usa hydra-synth, lee el identificador global de Node.
+      globalThis.global = globalThis;
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

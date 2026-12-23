@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live VDJ — Proyección</title>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <button id="fs" class="fs-btn" type="button">Pantalla completa (F)</button>
+    <p id="gl-error" class="gl-error" hidden></p>
+    <script>
+      // raf-loop, que usa hydra-synth, lee el identificador global de Node.
+      globalThis.global = globalThis;
+    </script>
+    <script type="module" src="/src/output.js"></script>
+  </body>
+</html>
