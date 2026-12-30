@@ -4,23 +4,48 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Live VDJ — Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Righteous&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
+    <div class="stage-glow" aria-hidden="true">
+      <span class="glow glow-a"></span>
+      <span class="glow glow-b"></span>
+      <span class="glow glow-c"></span>
+    </div>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
     <div class="app">
       <header class="topbar">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48" focusable="false">
+              <rect width="48" height="48" rx="16" fill="#7C3AED" />
+              <path
+                d="M10 28c3-8 5-8 7 0s4 8 7 0 4-8 7 0 4 8 7 0"
+                fill="none"
+                stroke="#F8FAFC"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <circle cx="36" cy="14" r="3" fill="#22C55E" />
+            </svg>
+          </span>
           <div>
+            <p class="eyebrow">Booth en vivo</p>
             <h1>Live VDJ</h1>
             <p>Consola de control</p>
           </div>
         </div>
         <button id="open-output" class="btn btn-primary" type="button">
-          Abrir Pantalla de Proyección
+          Abrir pantalla de proyección
         </button>
       </header>
 
-      <main class="layout">
+      <main id="contenido" class="layout">
         <section class="panel preview-panel">
           <div class="panel-head">
             <h2>Live Preview</h2>

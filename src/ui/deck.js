@@ -36,7 +36,7 @@ export function mountDeck({ state, actions }) {
     const keyLabel = index < sceneKeys ? `Tecla ${index + 1}` : 'MIDI';
     const kindLabel = scene.kind === 'hydra' ? 'Hydra' : '';
     const detail = [kindLabel, keyLabel].filter(Boolean).join(' · ');
-    button.innerHTML = `${index + 1}  ${scene.name}<small>${detail}</small>`;
+    button.innerHTML = `<span class="scene-index" aria-hidden="true">${index + 1}</span><span class="scene-copy"><strong>${scene.name}</strong><small>${detail}</small></span>`;
     sceneGrid.append(button);
   });
 
