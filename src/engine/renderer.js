@@ -118,6 +118,8 @@ export function createRenderer(canvas, { getState, onBeforeFrame, onHydraError }
       return;
     }
     engine.resize(size.width, size.height);
+    const palette = palettes[state.paletteIndex] || palettes[0];
+    engine.setPalette(palette.colors, elapsed);
     const code = scene.live ? (state.hydraCode || scene.code) : scene.code;
     const error = engine.load(scene.id, code);
     if (error !== undefined) onHydraError?.(error);

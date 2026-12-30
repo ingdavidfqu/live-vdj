@@ -1,4 +1,5 @@
 import Hydra from 'hydra-synth';
+import { trailColors } from '../shaders/palettes.js';
 
 function installAudio(synth) {
   const audio = {
@@ -19,6 +20,7 @@ function installAudio(synth) {
   };
   audio.setBins(4);
   synth.a = audio;
+  synth.pal = { c: [1, 0.08, 0.05] };
 }
 
 export function createHydraEngine({ onError } = {}) {
@@ -74,6 +76,15 @@ export function createHydraEngine({ onError } = {}) {
         console.error(error);
         return error instanceof Error ? error : new Error(String(error));
       }
+    },
+    setPalette(colors, time = 0) {
+      const list = trailColors(colors);
+      const index = ((Math.floor(time * 1.25) % list.length) + list.length) % list.length;
+      const [r, g, b] = list[index];
+      const color = synth.pal.c;
+      color[0] = r;
+      color[1] = g;
+      color[2] = b;
     },
     setAudio(audio = {}) {
       const bass = audio.bass || 0;

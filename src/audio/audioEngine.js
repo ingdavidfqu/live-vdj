@@ -9,6 +9,9 @@ export async function listAudioInputs() {
 export function createAudioEngine() {
   let ctx = null;
   let analyser = null;
+  let detect = null;
+  let detectFreq = null;
+  let detectMute = null;
   let input = null;
   let monitor = null;
   let freq = null;
@@ -38,10 +41,21 @@ export function createAudioEngine() {
     analyser.minDecibels = -90;
     analyser.maxDecibels = -18;
     freq = new Uint8Array(analyser.frequencyBinCount);
+    detect = ctx.createAnalyser();
+    detect.fftSize = 2048;
+    detect.smoothingTimeConstant = 0;
+    detect.minDecibels = -100;
+    detect.maxDecibels = 0;
+    detectFreq = new Float32Array(detect.frequencyBinCount);
+    detectMute = ctx.createGain();
+    detectMute.gain.value = 0;
     input = ctx.createGain();
     monitor = ctx.createGain();
     monitor.gain.value = 0;
     input.connect(analyser);
+    input.connect(detect);
+    detect.connect(detectMute);
+    detectMute.connect(ctx.destination);
     analyser.connect(monitor);
     monitor.connect(ctx.destination);
 
@@ -180,6 +194,7 @@ export function createAudioEngine() {
       monitor.gain.value = 0.32;
       if (!demoOn) demoNext = ctx.currentTime + 0.05;
       demoOn = true;
+      beat.reset();
     },
     stopDemo() {
       demoOn = false;
@@ -215,12 +230,14 @@ export function createAudioEngine() {
       });
       deviceSource = ctx.createMediaStreamSource(deviceStream);
       deviceSource.connect(input);
+      beat.reset();
     },
     async loadFile(arrayBuffer) {
       await this.resume();
       stopFile();
       fileOffset = 0;
       fileBuffer = await ctx.decodeAudioData(arrayBuffer.slice(0));
+      beat.reset();
     },
     playFile() {
       if (!fileBuffer || filePlaying) return;
@@ -245,7 +262,8 @@ export function createAudioEngine() {
       if (!analyser || !ctx || ctx.state !== 'running') return null;
       if (mode === 'demo') scheduleDemo();
       const bands = readBands(analyser, freq, ctx.sampleRate, gainValue);
-      const kick = beat.update(bands.bass, ctx.currentTime);
+      detect.getFloatFrequencyData(detectFreq);
+      const kick = beat.update(detectFreq, ctx.currentTime, ctx.sampleRate / detect.fftSize);
       return {
         bass: bands.bass,
         mid: bands.mid,

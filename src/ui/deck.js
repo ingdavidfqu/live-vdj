@@ -93,6 +93,8 @@ export function mountDeck({ state, actions }) {
     if (scene.live && hydraCode && document.activeElement !== hydraCode && hydraCode.value !== next.hydraCode) {
       hydraCode.value = next.hydraCode || '';
     }
+    const palettePanel = document.getElementById('palette-panel');
+    if (palettePanel) palettePanel.hidden = !scene.usesPalette;
     document.querySelectorAll('[data-scene]').forEach((button) => {
       button.classList.toggle('is-active', Number(button.dataset.scene) === next.sceneIndex);
     });

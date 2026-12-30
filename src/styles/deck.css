@@ -345,6 +345,8 @@ button, a, select, input, textarea {
 
 .hydra-editor[hidden] { display: none; }
 
+.palette-panel[hidden] { display: none; }
+
 .hydra-editor label {
   font-size: 14px;
   font-weight: 600;

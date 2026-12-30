@@ -267,10 +267,12 @@ try {
         state.kickCount += 1;
         const every = Math.max(1, state.autoRandom.everyNKicks | 0);
         if (state.autoRandom.enabled && state.kickCount % every === 0) {
-          commit({
-            sceneIndex: otherIndex(state.sceneIndex, scenes.length),
-            paletteIndex: otherIndex(state.paletteIndex, palettes.length),
-          });
+          const sceneIndex = otherIndex(state.sceneIndex, scenes.length);
+          const patch = { sceneIndex };
+          if (scenes[sceneIndex]?.usesPalette) {
+            patch.paletteIndex = otherIndex(state.paletteIndex, palettes.length);
+          }
+          commit(patch);
         }
       }
       sync.audio(state.audio);

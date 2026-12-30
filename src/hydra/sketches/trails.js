@@ -2,6 +2,7 @@ export default {
   id: 'trails',
   name: 'Trails',
   kind: 'hydra',
+  usesPalette: true,
   code: `await s0.initCam(2)
 
 a.setBins(4)
@@ -17,13 +18,13 @@ src(s0)
   .thresh(0.06, 0.02)
   .out(o2)
 
-// o1: monochrome trails, driven by movement
+// o1: trails de la paleta activa. pal.c lo actualiza el deck cada frame.
 src(o1)
   .scale(() => 1.008 + a.fft[0] * 0.012)
   .rotate(0.002)
   .modulate(src(o2), () => 0.02 + a.fft[0] * 0.12)
-  .color(0.94, 0.97, 1.0)        // slow fade instead of a hard decay
-  .layer(src(o2).luma(0.15, 0.05).color(0.15, 0.65, 0.95))  // trail tint
+  .color(() => 0.93 + pal.c[0] * 0.07, () => 0.93 + pal.c[1] * 0.07, () => 0.93 + pal.c[2] * 0.07)
+  .layer(src(o2).luma(0.15, 0.05).color(() => pal.c[0], () => pal.c[1], () => pal.c[2]))
   .out(o1)
 
 // final: trails underneath, you on top

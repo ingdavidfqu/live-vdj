@@ -1,3 +1,4 @@
+import { palettes } from '../shaders/palettes.js';
 import { scenes } from '../shaders/sceneRegistry.js';
 
 const sceneBindings = Object.fromEntries(scenes.map((scene, index) => [
@@ -5,13 +6,14 @@ const sceneBindings = Object.fromEntries(scenes.map((scene, index) => [
   { kind: 'trigger', label: `Escena ${index + 1} ${scene.name}` },
 ]));
 
+const paletteBindings = Object.fromEntries(palettes.map((palette, index) => [
+  `palette-${index}`,
+  { kind: 'trigger', label: `Paleta ${palette.name}` },
+]));
+
 export const BINDINGS = {
   ...sceneBindings,
-  'palette-0': { kind: 'trigger', label: 'Paleta Cyberpunk' },
-  'palette-1': { kind: 'trigger', label: 'Paleta Ácido / Neón' },
-  'palette-2': { kind: 'trigger', label: 'Paleta Fuego' },
-  'palette-3': { kind: 'trigger', label: 'Paleta Vaporwave' },
-  'palette-4': { kind: 'trigger', label: 'Paleta B&N' },
+  ...paletteBindings,
   strobe: { kind: 'trigger', label: 'Strobe' },
   'auto-random': { kind: 'trigger', label: 'Auto-Random' },
   'scale-0.5': { kind: 'trigger', label: 'Escala 0.5×' },
